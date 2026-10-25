@@ -35,10 +35,11 @@ function startSession() {
 
 function renderQuestion() {
   if (session.idx >= session.queue.length) {
-    // reinsert wrong answers after a gap before the round can end
+    // flush the requeue: wrong answers reappear before the session can end
     if (session.requeue.length) {
+      const boundary = session.queue.length;
       session.queue = session.queue.concat(session.requeue.splice(0));
-      session.idx = session.queue.length - session.requeue.length - 1 >= 0 ? session.queue.length - 0 : session.idx;
+      session.idx = boundary;
     }
   }
   const el = document.getElementById("view");
@@ -126,7 +127,7 @@ function showSummary() {
   el.innerHTML = `
     <div class="card panel">
       <div class="tag">Session done</div>
-      <div class="q" style="margin-top:10px">${session.roundRight} right, ${session.roundWrong} to revisit.</div>
+      <div class="q" style="margin-top:10px">${session.roundRight} right out of ${session.roundRight + session.roundWrong} answered.</div>
       <div class="stats">
         <div class="stat"><b>${state.stats.streak}</b><span>Current streak</span></div>
         <div class="stat"><b>${state.stats.best}</b><span>Best streak</span></div>
